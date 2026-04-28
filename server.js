@@ -9,9 +9,14 @@ app.use(express.json());
 app.get('/api/flickr', async (req, res) => {
   const { tag } = req.query;
   try {
-    const targetUrl = `https://www.flickr.com/services/feeds/photos_public.gne?tags=${tag}&format=json&nojsoncallback=1`;
     const response = await axios.get(
-      `https://corsproxy.io?url=${encodeURIComponent(targetUrl)}`
+      `https://www.flickr.com/services/feeds/photos_public.gne?tags=${tag}&format=json&nojsoncallback=1`,
+      {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+          'Accept': 'application/json'
+        }
+      }
     );
     res.json(response.data);
   } catch (error) {
